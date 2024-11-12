@@ -1,6 +1,6 @@
 Even tho rippling-cli does not currently support MacOS specific features like a menu bar item, it is possible to achieve something very similar by utilizing [SwiftBar](https://swiftbar.app).
 
-Simply add this plugin:
+Simply add this plugin and name it `rippling.1m.bash`:
 
 ```bash
 #!/bin/bash
