@@ -11,7 +11,7 @@ Simply add this plugin and name it `rippling.1m.bash`:
 # <swiftbar.hideDisablePlugin>true</swiftbar.hideDisablePlugin>
 # <swiftbar.hideSwiftBar>false</swiftbar.hideSwiftBar>
 
-rippling-cli status
+rippling-cli status -c
 echo "---"
 echo "clock-in | bash=rippling-cli terminal=false param1=clock-in refresh=true"
 echo "clock-out | bash=rippling-cli terminal=false param1=clock-out refresh=true"
