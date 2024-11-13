@@ -1,9 +1,7 @@
 Even though rippling-cli does not currently support MacOS specific features like a menu bar item, it is possible to achieve something very similar by utilizing [SwiftBar](https://swiftbar.app).
 
 ### 1. Install swiftbar
-```
-brew install swiftbar
-```
+```brew install swiftbar```
 ### 2. Open swiftbar and define a plugin folder
 
 ### 3. Create a `rippling.1m.bash` file in that plugin folder with the following content
@@ -24,6 +22,16 @@ echo "start-break | bash=rippling-cli terminal=false param1=start-break refresh=
 echo "end-break | bash=rippling-cli terminal=false param1=end-break refresh=true"
 ```
 
-### 4. Use Rippling in the status bar
+### 5. Install the rippling-cli
+```cargo install --git https://github.com/mkon/rippling-cli.git```
 
-Assuming you have the rippling-cli installed, in your path, and you are authenticated you should now see your current clock-in status in the status bar of your mac (being refreshed every minute) with context menu items to clock in/out and starting/stopping a break.
+### 6. Authenticate the rippling-cli
+
+- login to rippling on the browser
+- ensure that mfa is enabled on your account
+- open the devtools, go to application -> local storage, extract the access-token
+- run ```rippling-cli configure access-token <your-access-token>``` in your terminal
+
+### 7. Use Rippling through the mac status bar
+
+You should now see your current clock-in status in the status bar of your mac (being refreshed every minute) with context menu items to clock in/out and starting/stopping a break.
