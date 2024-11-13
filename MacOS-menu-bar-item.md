@@ -25,6 +25,8 @@ echo "end-break | bash=rippling-cli terminal=false param1=end-break refresh=true
 ### 5. Install the rippling-cli
 ```cargo install --git https://github.com/mkon/rippling-cli.git```
 
+It might be necessary to add `$HOME/.cargo/bin` to your $PATH so you can run binaries installed via cargo.
+
 ### 6. Authenticate the rippling-cli
 
 - login to rippling on the browser
