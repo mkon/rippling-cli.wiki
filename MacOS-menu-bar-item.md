@@ -1,5 +1,8 @@
 Even though rippling-cli does not currently support MacOS specific features like a menu bar item, it is possible to achieve something very similar by utilizing [SwiftBar](https://swiftbar.app).
 
+![image](https://github.com/user-attachments/assets/b3e0b2ef-62f1-4e48-a79c-fee0c8372c6e)
+
+
 ### 1. Install swiftbar
 ```brew install swiftbar```
 ### 2. Open swiftbar and define a plugin folder
