@@ -34,7 +34,7 @@ It might be necessary to add `$HOME/.cargo/bin` to your $PATH so you can run bin
 
 - login to rippling on the browser
 - ensure that mfa is enabled on your account
-- open the devtools, go to application -> local storage, extract the access-token
+- open the browser devtools, go to application -> local storage, extract the access-token
 - run ```rippling-cli configure access-token <your-access-token>``` in your terminal
 
 ### 7. Use Rippling through the mac status bar
