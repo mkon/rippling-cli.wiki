@@ -17,12 +17,21 @@ Even though rippling-cli does not currently support MacOS specific features like
 # <swiftbar.hideDisablePlugin>true</swiftbar.hideDisablePlugin>
 # <swiftbar.hideSwiftBar>false</swiftbar.hideSwiftBar>
 
-rippling-cli status -c
-echo "---"
-echo "clock-in | bash=rippling-cli terminal=false param1=clock-in refresh=true"
-echo "clock-out | bash=rippling-cli terminal=false param1=clock-out refresh=true"
-echo "start-break | bash=rippling-cli terminal=false param1=start-break refresh=true"
-echo "end-break | bash=rippling-cli terminal=false param1=end-break refresh=true"
+STATUS=$(rippling-cli status -c)
+if [[ $STATUS == "Clocked out" ]]; then
+    echo "⏹️ ${STATUS}"
+    echo "---"
+    echo "▶️ clock in | bash=rippling-cli terminal=false param1=clock-in refresh=true"
+elif [[ $STATUS == "Break since"* ]]; then
+    echo "⏸️ ${STATUS}"
+    echo "---"
+    echo "▶️ end break | bash=rippling-cli terminal=false param1=end-break refresh=true"
+else
+    echo "▶️ ${STATUS}"
+    echo "---"
+    echo "⏸️ start break | bash=rippling-cli terminal=false param1=start-break refresh=true"
+    echo "⏹️ clock out | bash=rippling-cli terminal=false param1=clock-out refresh=true"
+fi
 ```
 
 ### 5. Install the rippling-cli
