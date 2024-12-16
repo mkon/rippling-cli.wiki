@@ -17,7 +17,8 @@ Even though rippling-cli does not currently support MacOS specific features like
 # <swiftbar.hideDisablePlugin>true</swiftbar.hideDisablePlugin>
 # <swiftbar.hideSwiftBar>false</swiftbar.hideSwiftBar>
 
-STATUS=$(rippling-cli status -c)
+STATUS=$(rippling-cli status  -c 2>&1)
+
 if [[ $STATUS == "Clocked out" ]]; then
     echo "⏹️ ${STATUS}"
     echo "---"
@@ -26,11 +27,17 @@ elif [[ $STATUS == "Break since"* ]]; then
     echo "⏸️ ${STATUS}"
     echo "---"
     echo "▶️ end break | bash=rippling-cli terminal=false param1=end-break refresh=true"
-else
+elif [[ $STATUS == "Working for"* ]]; then
     echo "▶️ ${STATUS}"
     echo "---"
     echo "⏸️ start break | bash=rippling-cli terminal=false param1=start-break refresh=true"
     echo "⏹️ clock out | bash=rippling-cli terminal=false param1=clock-out refresh=true"
+else
+    echo "⚠️ something went wrong"
+    echo "---"
+    echo "${STATUS}"
+    echo "↗️ goto instructions | href=https://github.com/mkon/rippling-cli?tab=readme-ov-file#usage"
+    echo "🔄 refresh | refresh=true"
 fi
 ```
 
